@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CTRL ALT AND FIX - Lightning-Fast Remote IT Support in Australia</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        
+        * {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        body {
+            overflow-x: hidden;
+            background: #ffffff;
+        }
+        
+        /* Gradient System */
+        .gradient-primary {
+            background: linear-gradient(135deg, #059669 0%, #10b981 50%, #34d399 100%);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Shadow System */
+        .shadow-elegant {
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.1);
+        }
+        
+        .shadow-elegant-lg {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        
+        .shadow-elegant-xl {
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.06), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .shadow-green {
+            box-shadow: 0 10px 40px -10px rgba(16, 185, 129, 0.3);
+        }
+        
+        /* Glass Effect */
+        .glass {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+        }
+        
+        .glass-dark {
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+        }
+        
+        /* Animations */
+        .hover-lift {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px -10px rgba(16, 185, 129, 0.25);
+        }
+        
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Buttons */
+        .btn-primary {
+            background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px -8px rgba(16, 185, 129, 0.4);
+        }
+        
+        /* Borders */
+        .border-elegant {
+            border: 1px solid rgba(0, 0, 0, 0.06);
+        }
+        
+        .border-elegant-green {
+            border: 2px solid rgba(16, 185, 129, 0.2);
+        }
+        
+        /* Admin Styles */
+        .editable-content {
+            position: relative;
+            cursor: text;
+            transition: all 0.3s ease;
+            border-radius: 6px;
+            padding: 4px 8px;
+            margin: -4px -8px;
+        }
+        
+        .editable-content:hover {
+            background: rgba(16, 185, 129, 0.05);
+            box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
+        }
+        
+        .admin-edit-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: linear-gradient(135deg, #059669, #10b981);
+            color: white;
+            font-size: 9px;
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-weight: 700;
+            opacity: 0;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(5, 150, 105, 0.4);
+            letter-spacing: 0.5px;
+            z-index: 10;
+        }
+        
+        .editable-content:hover .admin-edit-badge {
+            opacity: 1;
+            transform: scale(1.05);
+        }
+        
+        /* Mesh Background */
+        .gradient-mesh {
+            background: 
+                radial-gradient(at 10% 20%, rgba(16, 185, 129, 0.05) 0px, transparent 50%),
+                radial-gradient(at 90% 10%, rgba(52, 211, 153, 0.04) 0px, transparent 50%),
+                radial-gradient(at 50% 90%, rgba(5, 150, 105, 0.03) 0px, transparent 50%);
+        }
+        
+        /* Pulse Animation */
+        input:focus, textarea:focus {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 16px -4px rgba(16, 185, 129, 0.2);
+        }
+        
+        /* Input Focus */
+        input:focus, textarea:focus {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 16px -4px rgba(16, 185, 129, 0.2);
+        }
+        
+        /* Pulse Animation */
+        .pulse-dot {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        /* Smooth transitions */
+        .transition-smooth {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        const ADMIN_USERNAME = "admin";
+        const ADMIN_PASSWORD = "CtrlAltFix2025!";
+
+        function App() {
+            const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+            const [scrollProgress, setScrollProgress] = useState(0);
+            const [isAdmin, setIsAdmin] = useState(false);
+            const [showAdminLogin, setShowAdminLogin] = useState(false);
+            const [loginError, setLoginError] = useState('');
+            
+            const [content, setContent] = useState({
+                heroTitle: "Tech Problems? CTRL ALT and FIX!",
+                heroSubtitle: "Lightning-Fast Remote IT Support Across Australia",
+                heroDescription: "Real human support when you need it most. Professional Australian technician who actually cares about solving your tech problems.",
+                aboutTitle: "Why Trust CTRL ALT and FIX?",
+                aboutDesc: "I'm not just another IT support service. I'm a real person dedicated to providing personalized, professional tech support you can trust.",
+                feature1Title: "Real Person, Real Solutions",
+                feature1Desc: "You'll talk to me directly - no bots, no call centers, no scripts. Just genuine human support tailored to your needs.",
+                feature2Title: "Vetted & Certified Professional",
+                feature2Desc: "Background-checked with active Working With Children Check. Your security, privacy, and peace of mind are my top priorities.",
+                feature3Title: "Lightning-Fast Remote Support",
+                feature3Desc: "Quick response times mean minimal downtime. I'll get you back to work or play in no time, guaranteed.",
+                contactEmail: "info@ctrlaltandfix.com.au",
+                contactPhone: "+61 (04) 123 456",
+            });
+
+            useEffect(() => {
+                const handleScroll = () => {
+                    const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
+                    const progress = (window.scrollY / totalHeight) * 100;
+                    setScrollProgress(progress);
+                };
+
+                window.addEventListener('scroll', handleScroll);
+                return () => window.removeEventListener('scroll', handleScroll);
+            }, []);
+            
+            useEffect(() => {
+                const observerOptions = {
+                    threshold: 0.1,
+                    rootMargin: '0px 0px -50px 0px'
+                };
+                
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                        }
+                    });
+                }, observerOptions);
+                
+                document.querySelectorAll('.fade-in-up').forEach(el => {
+                    observer.observe(el);
+                });
+                
+                return () => observer.disconnect();
+            }, []);
+
+            const scrollToTop = () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            };
+            
+            const handleLogin = (e) => {
+                e.preventDefault();
+                const username = e.target.username.value;
+                const password = e.target.password.value;
+                
+                if (username === ADMIN_USERNAME && password === ADMIN_PASSWORD) {
+                    setIsAdmin(true);
+                    setShowAdminLogin(false);
+                    setLoginError('');
+                    alert('✅ Admin Mode Activated!\n\nClick on any text to edit it. Changes are saved instantly during this session.');
+                } else {
+                    setLoginError('❌ Invalid credentials. Please try again.');
+                }
+            };
+            
+            const handleContentEdit = (key) => {
+                if (!isAdmin) return;
+                
+                const currentValue = content[key];
+                const newValue = prompt(`Edit ${key.replace(/([A-Z])/g, ' $1').trim()}:`, currentValue);
+                
+                if (newValue !== null && newValue !== currentValue && newValue.trim() !== '') {
+                    setContent({
+                        ...content,
+                        [key]: newValue
+                    });
+                    alert('✅ Content updated successfully!');
+                }
+            };
+            
+            const EditableText = ({ contentKey, className, as: Component = "span", children }) => {
+                const text = content[contentKey] || children;
+                
+                if (!isAdmin) {
+                    return <Component className={className}>{text}</Component>;
+                }
+                
+                return (
+                    <Component 
+                        className={`${className} editable-content`}
+                        onClick={() => handleContentEdit(contentKey)}
+                        title="Click to edit"
+                    >
+                        {text}
+                        <span className="admin-edit-badge">✎ EDIT</span>
+                    </Component>
+                );
+            };
+
+            const services = [
+                {
+                    icon: "💻",
+                    title: "Remote IT Support",
+                    description: "Professional remote assistance for all your technical issues. Fast, efficient, and personalized support when you need it most."
+                },
+                {
+                    icon: "🛡️",
+                    title: "Security & Privacy",
+                    description: "Your data security is paramount. Background-checked technician with Working With Children Check certification."
+                },
+                {
+                    icon: "⚡",
+                    title: "Quick Response",
+                    description: "Lightning-fast support to minimize downtime. Get back to what matters with minimal interruption to your day."
+                },
+                {
+                    icon: "🇦🇺",
+                    title: "Australian Based",
+                    description: "Local Australian support you can trust. Understanding of local needs, business hours, and requirements."
+                },
+                {
+                    icon: "👤",
+                    title: "Human-Centric",
+                    description: "Talk to a real person, not a bot. Friendly, patient support tailored to your technical skill level."
+                },
+                {
+                    icon: "🔧",
+                    title: "Problem Solving",
+                    description: "Expert troubleshooting for software, hardware, and network issues. No problem too big or small."
+                }
+            ];
+
+            return (
+                <div className="min-h-screen bg-white">
+                    {/* Scroll Progress */}
+                    <div className="fixed top-0 left-0 w-full h-1 bg-gray-100 z-50">
+                        <div className="h-full gradient-primary transition-all duration-300" style={{ width: `${scrollProgress}%` }}></div>
+                    </div>
+                    
+                    {/* Admin Login Button */}
+                    {!isAdmin && (
+                        <button
+                            onClick={() => setShowAdminLogin(true)}
+                            className="fixed bottom-6 left-6 z-50 w-12 h-12 bg-gray-900 text-white rounded-xl shadow-elegant-xl hover:bg-gray-800 transition-smooth hover:scale-110 flex items-center justify-center"
+                            title="Admin Login"
+                        >
+                            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                            </svg>
+                        </button>
+                    )}
+                    
+                    {/* Admin Status Badge */}
+                    {isAdmin && (
+                        <div className="fixed bottom-6 left-6 z-50 px-6 py-3 btn-primary text-white rounded-xl shadow-green font-bold flex items-center space-x-2">
+                            <span className="w-2 h-2 bg-white rounded-full pulse-dot"></span>
+                            <span className="text-sm">ADMIN MODE ACTIVE</span>
+                            <button 
+                                onClick={() => {
+                                    if (confirm('Exit admin mode?')) {
+                                        setIsAdmin(false);
+                                    }
+                                }}
+                                className="ml-2 text-white hover:text-gray-200 transition-smooth"
+                            >
+                                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M6 18L18 6M6 6l12 12" />
+                                </svg>
+                            </button>
+                        </div>
+                    )}
+                    
+                    {/* Admin Login Modal */}
+                    {showAdminLogin && (
+                        <div className="fixed inset-0 z-50 flex items-center justify-center glass-dark px-4">
+                            <div className="bg-white rounded-2xl p-8 max-w-md w-full shadow-elegant-xl">
+                                <div className="flex justify-between items-center mb-6">
+                                    <h3 className="text-2xl font-black gradient-text">Admin Login</h3>
+                                    <button 
+                                        onClick={() => {
+                                            setShowAdminLogin(false);
+                                            setLoginError('');
+                                        }}
+                                        className="text-gray-400 hover:text-gray-600 transition-smooth"
+                                    >
+                                        <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                                        </svg>
+                                    </button>
+                                </div>
+                                
+                                <form onSubmit={handleLogin} className="space-y-4">
+                                    <div>
+                                        <label className="block text-xs font-bold text-gray-900 mb-2 uppercase tracking-wide">Username</label>
+                                        <input 
+                                            type="text" 
+                                            name="username"
+                                            className="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-green-500 focus:outline-none transition-smooth"
+                                            placeholder="Enter username"
+                                            required
+                                        />
+                                    </div>
+                                    
+                                    <div>
+                                        <label className="block text-xs font-bold text-gray-900 mb-2 uppercase tracking-wide">Password</label>
+                                        <input 
+                                            type="password" 
+                                            name="password"
+                                            className="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-green-500 focus:outline-none transition-smooth"
+                                            placeholder="Enter password"
+                                            required
+                                        />
+                                    </div>
+                                    
+                                    {loginError && (
+                                        <div className="p-3 bg-red-50 border border-red-200 rounded-xl text-red-700 text-sm">
+                                            {loginError}
+                                        </div>
+                                    )}
+                                    
+                                    <button 
+                                        type="submit"
+                                        className="w-full px-6 py-3 btn-primary text-white rounded-xl font-bold text-base"
+                                    >
+                                        Login to Admin Panel
+                                    </button>
+                                </form>
+                                
+                                <div className="mt-6 p-4 bg-gray-50 rounded-xl text-sm">
+                                    <p className="font-bold text-gray-900 mb-2">Demo Credentials:</p>
+                                    <div className="space-y-1 text-gray-700">
+                                        <p><span className="font-semibold">Username:</span> <code className="bg-white px-2 py-1 rounded font-mono text-green-600">admin</code></p>
+                                        <p><span className="font-semibold">Password:</span> <code className="bg-white px-2 py-1 rounded font-mono text-green-600">CtrlAltFix2025!</code></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    )}
+                    
+                    {/* Navigation */}
+                    <nav className="fixed w-full top-0 z-40 glass border-b border-gray-100" style={{marginTop: '4px'}}>
+                        <div className="max-w-7xl mx-auto px-6">
+                            <div className="flex justify-between items-center h-20">
+                                <div className="flex items-center space-x-3 cursor-pointer">
+                                    <svg width="140" height="40" viewBox="0 0 350 100" xmlns="http://www.w3.org/2000/svg" className="h-10 w-auto">
+                                        <rect x="5" y="15" width="95" height="70" rx="8" fill="white" stroke="#1f2937" strokeWidth="4"/>
+                                        <text x="52" y="60" fontFamily="Arial, sans-serif" fontSize="32" fontWeight="bold" textAnchor="middle" fill="#1f2937">CTRL</text>
+                                        
+                                        <rect x="130" y="15" width="90" height="70" rx="8" fill="white" stroke="#1f2937" strokeWidth="4"/>
+                                        <text x="175" y="50" fontFamily="Arial, sans-serif" fontSize="32" fontWeight="bold" textAnchor="middle" fill="#1f2937">ALT</text>
+                                        <text x="175" y="75" fontFamily="Arial, sans-serif" fontSize="20" fontWeight="bold" textAnchor="middle" fill="#1f2937">&amp;</text>
+                                        
+                                        <rect x="250" y="15" width="95" height="70" rx="8" fill="white" stroke="#1f2937" strokeWidth="4"/>
+                                        <text x="297" y="60" fontFamily="Arial, sans-serif" fontSize="32" fontWeight="bold" textAnchor="middle" fill="#1f2937">FIX</text>
+                                    </svg>
+                                    <div className="flex flex-col">
+                                        <span className="text-base font-black gradient-text tracking-tight leading-tight">CTRL ALT AND FIX</span>
+                                        <span className="text-xs text-gray-500 font-medium">Australian IT Support</span>
+                                    </div>
+                                </div>
+                                
+                                <div className="hidden md:flex items-center space-x-2">
+                                    <a href="#home" className="px-4 py-2 text-gray-700 hover:text-green-600 transition-smooth rounded-lg hover:bg-green-50 font-medium">Home</a>
+                                    <a href="#services" className="px-4 py-2 text-gray-700 hover:text-green-600 transition-smooth rounded-lg hover:bg-green-50 font-medium">Services</a>
+                                    <a href="#about" className="px-4 py-2 text-gray-700 hover:text-green-600 transition-smooth rounded-lg hover:bg-green-50 font-medium">About</a>
+                                    <a href="#contact" className="ml-2 px-6 py-2 btn-primary text-white rounded-lg font-bold">Get Support</a>
+                                </div>
+
+                                <button 
+                                    className="md:hidden p-2 text-gray-700 hover:text-green-600 transition-smooth rounded-lg hover:bg-green-50"
+                                    onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                                >
+                                    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        {mobileMenuOpen && (
+                            <div className="md:hidden glass border-t border-gray-100">
+                                <div className="px-4 py-3 space-y-1">
+                                    <a href="#home" className="block px-4 py-2 text-gray-700 hover:bg-green-50 rounded-lg transition-smooth font-medium">Home</a>
+                                    <a href="#services" className="block px-4 py-2 text-gray-700 hover:bg-green-50 rounded-lg transition-smooth font-medium">Services</a>
+                                    <a href="#about" className="block px-4 py-2 text-gray-700 hover:bg-green-50 rounded-lg transition-smooth font-medium">About</a>
+                                    <a href="#contact" className="block px-4 py-2 btn-primary text-white text-center rounded-lg font-bold mt-2">Get Support</a>
+                                </div>
+                            </div>
+                        )}
+                    </nav>
+
+                    {/* Hero Section */}
+                    <section id="home" className="pt-32 md:pt-36 pb-24 px-6 min-h-screen flex items-center gradient-mesh">
+                        <div className="max-w-6xl mx-auto w-full">
+                            <div className="text-center mb-16">
+                                <div className="mb-8">
+                                    <svg width="280" height="80" viewBox="0 0 350 100" xmlns="http://www.w3.org/2000/svg" className="mx-auto">
+                                        <rect x="5" y="15" width="95" height="70" rx="8" fill="white" stroke="#1f2937" strokeWidth="4"/>
+                                        <text x="52" y="60" fontFamily="Arial, sans-serif" fontSize="32" fontWeight="bold" textAnchor="middle" fill="#1f2937">CTRL</text>
+                                        
+                                        <rect x="130" y="15" width="90" height="70" rx="8" fill="white" stroke="#1f2937" strokeWidth="4"/>
+                                        <text x="175" y="50" fontFamily="Arial, sans-serif" fontSize="32" fontWeight="bold" textAnchor="middle" fill="#1f2937">ALT</text>
+                                        <text x="175" y="75" fontFamily="Arial, sans-serif" fontSize="20" fontWeight="bold" textAnchor="middle" fill="#1f2937">&amp;</text>
+                                        
+                                        <rect x="250" y="15" width="95" height="70" rx="8" fill="white" stroke="#1f2937" strokeWidth="4"/>
+                                        <text x="297" y="60" fontFamily="Arial, sans-serif" fontSize="32" fontWeight="bold" textAnchor="middle" fill="#1f2937">FIX</text>
+                                    </svg>
+                                </div>
+                                
+                                <div className="inline-flex items-center space-x-2 px-6 py-3 bg-white rounded-full shadow-elegant mb-8 border-elegant">
+                                    <span className="text-2xl">🇦🇺</span>
+                                    <span className="font-bold text-gray-900 text-sm">Australian Based Support</span>
+                                    <span className="w-2 h-2 bg-green-500 rounded-full pulse-dot"></span>
+                                </div>
+                                
+                                <EditableText 
+                                    contentKey="heroTitle"
+                                    as="h1"
+                                    className="text-5xl md:text-6xl font-black mb-8 tracking-tight leading-tight text-gray-900"
+                                />
+                                
+                                <EditableText 
+                                    contentKey="heroSubtitle"
+                                    as="p"
+                                    className="text-xl md:text-2xl gradient-text max-w-3xl mx-auto font-bold leading-tight mb-4"
+                                />
+                                
+                                <EditableText 
+                                    contentKey="heroDescription"
+                                    as="p"
+                                    className="text-base text-gray-600 max-w-2xl mx-auto font-light leading-relaxed"
+                                />
+                            </div>
+                            
+                            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-16">
+                                <a href="#contact" className="px-10 py-4 btn-primary text-white rounded-xl font-bold text-base shadow-green">
+                                    Get Support Now →
+                                </a>
+                                <a href="#services" className="px-10 py-4 bg-white text-gray-900 rounded-xl font-bold text-base shadow-elegant border-elegant hover:shadow-elegant-lg transition-smooth">
+                                    Learn More
+                                </a>
+                            </div>
+
+                            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
+                                {[
+                                    { value: "⚡", label: "Fast Response" },
+                                    { value: "👤", label: "Real Human" },
+                                    { value: "🇦🇺", label: "100% Aussie" },
+                                    { value: "✓", label: "Verified Tech" }
+                                ].map((stat, index) => (
+                                    <div key={index} className="bg-white p-6 rounded-2xl shadow-elegant border-elegant text-center hover:shadow-elegant-lg transition-smooth">
+                                        <div className="text-4xl mb-3">{stat.value}</div>
+                                        <div className="text-xs text-gray-600 font-semibold uppercase tracking-wide">{stat.label}</div>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Services */}
+                    <section id="services" className="py-24 bg-white">
+                        <div className="max-w-6xl mx-auto px-6">
+                            <div className="text-center mb-20 fade-in-up">
+                                <div className="inline-block px-5 py-2 bg-green-50 text-green-700 rounded-full text-xs font-bold mb-6 uppercase tracking-wide border border-green-200">
+                                    What I Offer
+                                </div>
+                                <h2 className="text-4xl md:text-5xl font-black mb-6 tracking-tight">
+                                    My <span className="gradient-text">Services</span>
+                                </h2>
+                                <p className="text-gray-600 text-lg max-w-2xl mx-auto font-light">
+                                    Professional IT support tailored to your needs
+                                </p>
+                            </div>
+
+                            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                                {services.map((service, index) => (
+                                    <div key={index} className="p-8 bg-white rounded-2xl border-elegant hover-lift shadow-elegant">
+                                        <div className="w-14 h-14 bg-gradient-to-br from-green-500 to-emerald-600 rounded-xl flex items-center justify-center text-3xl mb-6 shadow-elegant">
+                                            {service.icon}
+                                        </div>
+                                        <h3 className="text-xl font-black mb-3 text-gray-900">
+                                            {service.title}
+                                        </h3>
+                                        <p className="text-gray-600 leading-relaxed font-light">
+                                            {service.description}
+                                        </p>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* About */}
+                    <section id="about" className="py-24 gradient-mesh">
+                        <div className="max-w-6xl mx-auto px-6">
+                            <div className="text-center mb-20 fade-in-up">
+                                <div className="inline-block px-5 py-2 bg-green-50 text-green-700 rounded-full text-xs font-bold mb-6 uppercase tracking-wide border border-green-200">
+                                    Why Trust Me
+                                </div>
+                                <EditableText 
+                                    contentKey="aboutTitle"
+                                    as="h2"
+                                    className="text-4xl md:text-5xl font-black mb-6 tracking-tight"
+                                />
+                                <EditableText 
+                                    contentKey="aboutDesc"
+                                    as="p"
+                                    className="text-gray-600 text-lg max-w-3xl mx-auto font-light"
+                                />
+                            </div>
+                            
+                            <div className="grid md:grid-cols-3 gap-6">
+                                {[
+                                    { titleKey: "feature1Title", descKey: "feature1Desc", icon: "👤" },
+                                    { titleKey: "feature2Title", descKey: "feature2Desc", icon: "🛡️" },
+                                    { titleKey: "feature3Title", descKey: "feature3Desc", icon: "⚡" }
+                                ].map((feature, index) => (
+                                    <div key={index} className="p-8 bg-white rounded-2xl border-elegant hover-lift shadow-elegant fade-in-up">
+                                        <div className="w-12 h-12 bg-gradient-to-br from-green-500 to-emerald-600 rounded-xl flex items-center justify-center text-2xl mb-6 shadow-elegant">
+                                            {feature.icon}
+                                        </div>
+                                        <EditableText 
+                                            contentKey={feature.titleKey}
+                                            as="h3"
+                                            className="text-xl font-black mb-3 text-gray-900"
+                                        />
+                                        <EditableText 
+                                            contentKey={feature.descKey}
+                                            as="p"
+                                            className="text-gray-600 font-light leading-relaxed"
+                                        />
+                                    </div>
+                                ))}
+                            </div>
+                            
+                            <div className="mt-16 p-10 gradient-primary rounded-2xl shadow-green text-center fade-in-up">
+                                <div className="flex flex-col md:flex-row items-center justify-center gap-8 text-white">
+                                    <div className="flex items-center space-x-3">
+                                        <div className="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center">
+                                            <svg className="w-7 h-7" fill="currentColor" viewBox="0 0 20 20">
+                                                <path fillRule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                                            </svg>
+                                        </div>
+                                        <div className="text-left">
+                                            <div className="font-bold text-lg">Background Checked</div>
+                                            <div className="text-green-100 text-sm font-light">Verified Professional</div>
+                                        </div>
+                                    </div>
+                                    <div className="hidden md:block w-px h-12 bg-white/30"></div>
+                                    <div className="flex items-center space-x-3">
+                                        <div className="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center">
+                                            <svg className="w-7 h-7" fill="currentColor" viewBox="0 0 20 20">
+                                                <path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z" />
+                                            </svg>
+                                        </div>
+                                        <div className="text-left">
+                                            <div className="font-bold text-lg">Working With Children Check</div>
+                                            <div className="text-green-100 text-sm font-light">Child Safety Certified</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Contact */}
+                    <section id="contact" className="py-24 bg-white">
+                        <div className="max-w-4xl mx-auto px-6">
+                            <div className="text-center mb-20 fade-in-up">
+                                <div className="inline-block px-5 py-2 bg-green-50 text-green-700 rounded-full text-xs font-bold mb-6 uppercase tracking-wide border border-green-200">
+                                    Get In Touch
+                                </div>
+                                <h2 className="text-4xl md:text-5xl font-black mb-6 tracking-tight">
+                                    Let's Fix Your<br/>
+                                    <span className="gradient-text">Tech Problems</span>
+                                </h2>
+                                <p className="text-gray-600 text-lg font-light">
+                                    Ready for fast, reliable IT support? Get in touch
+                                </p>
+                            </div>
+
+                            <div className="grid md:grid-cols-2 gap-6 mb-12">
+                                <a href={`mailto:${content.contactEmail}`} className="p-8 bg-white rounded-2xl border-elegant hover-lift shadow-elegant text-center fade-in-up">
+                                    <div className="text-5xl mb-4">📧</div>
+                                    <h4 className="font-black text-gray-900 mb-2 text-lg">Email Me</h4>
+                                    <EditableText 
+                                        contentKey="contactEmail"
+                                        as="p"
+                                        className="text-green-600 font-semibold"
+                                    />
+                                </a>
+                                
+                                <a href={`tel:${content.contactPhone.replace(/\s/g, '')}`} className="p-8 bg-white rounded-2xl border-elegant hover-lift shadow-elegant text-center fade-in-up">
+                                    <div className="text-5xl mb-4">📞</div>
+                                    <h4 className="font-black text-gray-900 mb-2 text-lg">Call Me</h4>
+                                    <EditableText 
+                                        contentKey="contactPhone"
+                                        as="p"
+                                        className="text-green-600 font-semibold"
+                                    />
+                                </a>
+                            </div>
+
+                            <div className="bg-white p-10 rounded-2xl shadow-elegant border-elegant fade-in-up">
+                                <form className="space-y-6">
+                                    <div className="grid md:grid-cols-2 gap-6">
+                                        <div>
+                                            <label className="block text-xs font-bold text-gray-900 mb-2 uppercase tracking-wide">Name</label>
+                                            <input type="text" className="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-green-500 focus:outline-none transition-smooth" placeholder="Your name" required />
+                                        </div>
+                                        <div>
+                                            <label className="block text-xs font-bold text-gray-900 mb-2 uppercase tracking-wide">Email</label>
+                                            <input type="email" className="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-green-500 focus:outline-none transition-smooth" placeholder="your@email.com" required />
+                                        </div>
+                                    </div>
+                                    
+                                    <div>
+                                        <label className="block text-xs font-bold text-gray-900 mb-2 uppercase tracking-wide">Message</label>
+                                        <textarea className="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-green-500 focus:outline-none transition-smooth resize-none" rows="5" placeholder="Describe your tech issue..." required></textarea>
+                                    </div>
+                                    
+                                    <button type="submit" className="w-full px-8 py-4 btn-primary text-white rounded-xl font-bold text-base">
+                                        Send Message →
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Footer */}
+                    <footer className="gradient-primary text-white py-16">
+                        <div className="max-w-6xl mx-auto px-6">
+                            <div className="grid md:grid-cols-2 gap-12 mb-12">
+                                <div>
+                                    <div className="flex items-center space-x-3 mb-6">
+                                        <svg width="120" height="36" viewBox="0 0 350 100" xmlns="http://www.w3.org/2000/svg" className="h-9 w-auto bg-white rounded-lg p-1">
+                                            <rect x="5" y="15" width="95" height="70" rx="8" fill="white" stroke="#1f2937" strokeWidth="4"/>
+                                            <text x="52" y="60" fontFamily="Arial, sans-serif" fontSize="32" fontWeight="bold" textAnchor="middle" fill="#1f2937">CTRL</text>
+                                            
+                                            <rect x="130" y="15" width="90" height="70" rx="8" fill="white" stroke="#1f2937" strokeWidth="4"/>
+                                            <text x="175" y="50" fontFamily="Arial, sans-serif" fontSize="32" fontWeight="bold" textAnchor="middle" fill="#1f2937">ALT</text>
+                                            <text x="175" y="75" fontFamily="Arial, sans-serif" fontSize="20" fontWeight="bold" textAnchor="middle" fill="#1f2937">&amp;</text>
+                                            
+                                            <rect x="250" y="15" width="95" height="70" rx="8" fill="white" stroke="#1f2937" strokeWidth="4"/>
+                                            <text x="297" y="60" fontFamily="Arial, sans-serif" fontSize="32" fontWeight="bold" textAnchor="middle" fill="#1f2937">FIX</text>
+                                        </svg>
+                                        <div>
+                                            <div className="text-xl font-black">CTRL ALT AND FIX</div>
+                                            <div className="text-green-100 text-xs font-light">Australian IT Support</div>
+                                        </div>
+                                    </div>
+                                    <p className="text-green-100 mb-6 font-light leading-relaxed">
+                                        Lightning-fast remote IT support across Australia. Real person, real solutions.
+                                    </p>
+                                    <div className="flex items-center space-x-2 text-white">
+                                        <span className="text-xl">🇦🇺</span>
+                                        <span className="font-semibold text-sm">Proudly Australian</span>
+                                    </div>
+                                </div>
+                                
+                                <div className="grid grid-cols-2 gap-8">
+                                    <div>
+                                        <h4 className="text-sm font-bold mb-4 uppercase tracking-wide">Quick Links</h4>
+                                        <ul className="space-y-2">
+                                            {['Home', 'Services', 'About', 'Contact'].map((item, index) => (
+                                                <li key={index}>
+                                                    <a href={`#${item.toLowerCase()}`} className="text-green-100 hover:text-white transition-smooth text-sm font-light">
+                                                        {item}
+                                                    </a>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    </div>
+                                    
+                                    <div>
+                                        <h4 className="text-sm font-bold mb-4 uppercase tracking-wide">Contact</h4>
+                                        <ul className="space-y-2 text-green-100 text-sm font-light">
+                                            <li>{content.contactEmail}</li>
+                                            <li>{content.contactPhone}</li>
+                                            <li className="font-semibold text-white">24/7 Available</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div className="pt-8 border-t border-white/20 text-center">
+                                <p className="text-green-100 text-sm font-light">
+                                    © 2025 CTRL ALT AND FIX. All rights reserved.
+                                </p>
+                            </div>
+                        </div>
+                    </footer>
+                    
+                    {/* Scroll to Top */}
+                    {scrollProgress > 20 && (
+                        <button 
+                            onClick={scrollToTop}
+                            className="fixed bottom-6 right-6 z-40 w-12 h-12 btn-primary text-white rounded-xl shadow-green hover:scale-110 transition-smooth flex items-center justify-center"
+                        >
+                            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 10l7-7m0 0l7 7m-7-7v18" />
+                            </svg>
+                        </button>
+                    )}
+                </div>
+            );
+        }
+
+        ReactDOM.render(<App />, document.getElementById('root'));
+    </script>
+</body>
+</html>
